@@ -7,19 +7,106 @@
         mc:Ignorable="d"
         Title="Modify_BicycleCase" Height="650" Width="400">
     <Grid>
-        <Image x:Name="imgLogo" HorizontalAlignment="Left" Height="100" Margin="20,24,0,0" VerticalAlignment="Top" Width="100" Source="/IMG/VEKTOlogo.png"/>
-        <Label x:Name="lbName" Content="Navn:" HorizontalAlignment="Left" Margin="20,124,0,0" VerticalAlignment="Top" Height="24" Width="40" RenderTransformOrigin="1.831,0.47"/>
-        <TextBox x:Name="tbName" HorizontalAlignment="Left" Margin="70,124,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="24" Width="310"/>
-        <Label x:Name="lbPhone" Content="tlf.:" HorizontalAlignment="Left" Margin="20,184,0,0" VerticalAlignment="Top" Height="24" Width="40" RenderTransformOrigin="1.831,0.47"/>
-        <TextBox x:Name="tbPhone" HorizontalAlignment="Left" Margin="70,184,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="24" Width="310"/>
-        <ComboBox x:Name="cbServiceType" HorizontalAlignment="Left" Margin="70,244,0,0" VerticalAlignment="Top" Height="24" Width="150"/>
-        <ComboBox x:Name="cbEmployee" HorizontalAlignment="Left" Margin="230,244,0,0" VerticalAlignment="Top" Height="24" Width="150"/>
-        <TextBox x:Name="tbRepairDescription" HorizontalAlignment="Left" Margin="70,305,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="159" Width="310"/>
-        <ComboBox x:Name="cbStatus" HorizontalAlignment="Left" Margin="280,504,0,0" VerticalAlignment="Top" Height="24" Width="100"/>
-        <Button x:Name="btnCancel" Content="Annuler" HorizontalAlignment="Left" Margin="200,564,0,0" VerticalAlignment="Top" Height="24" Width="80"/>
-        <Button x:Name="btnCreate" Content="Opret" HorizontalAlignment="Left" Margin="300,564,0,0" VerticalAlignment="Top" Height="24" Width="80"/>
-        <TextBox x:Name="tbDateCreated" HorizontalAlignment="Left" Margin="70,504,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="24" Width="80"/>
-        <TextBox x:Name="tbDateFinished" HorizontalAlignment="Center" Margin="0,504,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="24" Width="80"/>
+        <Image x:Name="imgLogo" 
+               HorizontalAlignment="Left" 
+               Height="100" 
+               Margin="20,24,0,0" 
+               VerticalAlignment="Top" 
+               Width="100" 
+               Source="/IMG/VEKTOlogo.png"/>
+        
+        <Label x:Name="lbName" 
+               Content="Navn:" 
+               HorizontalAlignment="Left" 
+               Margin="20,124,0,0" 
+               VerticalAlignment="Top" 
+               Height="24" Width="40" 
+               RenderTransformOrigin="1.831,0.47"/>
+        
+        <TextBox x:Name="tbName" 
+                 Height="24" 
+                 Width="310"
+                 HorizontalAlignment="Left" 
+                 VerticalAlignment="Top" 
+                 Margin="70,124,0,0" 
+                 TextWrapping="Wrap"/> 
+        
+        <Label x:Name="lbPhone" 
+               Content="tlf.:" 
+               Height="24" 
+               Width="40" 
+               HorizontalAlignment="Left" 
+               VerticalAlignment="Top" 
+               Margin="20,184,0,0" 
+               RenderTransformOrigin="1.831,0.47"/>
+        
+        <TextBox x:Name="tbPhone" 
+                 Height="24" 
+                 Width="310"
+                 HorizontalAlignment="Left" 
+                 VerticalAlignment="Top" 
+                 Margin="70,184,0,0" 
+                 TextWrapping="Wrap"/> 
+        
+        <ComboBox x:Name="cbServiceType" 
+                  Height="24" 
+                  Width="150"
+                  HorizontalAlignment="Left" 
+                  VerticalAlignment="Top" 
+                  Margin="70,244,0,0"/>
+        
+        <ComboBox x:Name="cbEmployee" 
+                  Height="24" 
+                  Width="150"
+                  HorizontalAlignment="Left" 
+                  VerticalAlignment="Top" 
+                  Margin="230,244,0,0"/> 
+        
+        <TextBox x:Name="tbRepairDescription" 
+                 Height="159" 
+                 Width="310"
+                 HorizontalAlignment="Left" 
+                 VerticalAlignment="Top" 
+                 Margin="70,305,0,0" 
+                 TextWrapping="Wrap"/> 
+        
+        <ComboBox x:Name="cbStatus" 
+                  Height="24" 
+                  Width="100"
+                  HorizontalAlignment="Left" 
+                  VerticalAlignment="Top" 
+                  Margin="280,504,0,0"/> 
+        
+        <Button x:Name="btnCancel" 
+                Content="Annuler" 
+                Height="24" 
+                Width="80"
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top" 
+                Margin="200,564,0,0"/> 
+        
+        <Button x:Name="btnCreate" 
+                Content="Opret" 
+                Height="24" 
+                Width="80"
+                HorizontalAlignment="Left" 
+                VerticalAlignment="Top" 
+                Margin="300,564,0,0"/> 
+        
+        <TextBox x:Name="tbDateCreated" 
+                 Height="24" 
+                 Width="80"
+                 HorizontalAlignment="Left" 
+                 VerticalAlignment="Top" 
+                 Margin="70,504,0,0" 
+                 TextWrapping="Wrap"/>
 
+        <TextBox x:Name="tbDateFinished" 
+                 Height="24" 
+                 Width="80"
+                 HorizontalAlignment="Center" 
+                 VerticalAlignment="Top" 
+                 Margin="0,504,0,0" 
+                 TextWrapping="Wrap"/>
     </Grid>
 </Window>
