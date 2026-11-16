@@ -19,5 +19,15 @@ namespace VEKTO {
         {
             InitializeComponent();
         }
+
+        private void btnCreateBicycleCase_Click(object sender, RoutedEventArgs e)
+        {
+            Create_BicycleCase winCreate = new Create_BicycleCase();
+
+            if (winCreate.ShowDialog() == true)
+            {
+                // Add BicycleCase to list
+            }
+        }
     }
 }

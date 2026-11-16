@@ -7,9 +7,10 @@
         mc:Ignorable="d"
         Title="MainWindow" Height="650" Width="800">
     <Grid>
-        <Button Content="Opret sag" HorizontalAlignment="Left" Margin="160,80,0,0" VerticalAlignment="Top" Height="24" Width="80"/>
-        <Image HorizontalAlignment="Left" Height="100" Margin="20,24,0,0" VerticalAlignment="Top" Width="100" Source="/IMG/VEKTOlogo.png"/>
-        <TextBox HorizontalAlignment="Left" Margin="280,80,0,0" TextWrapping="Wrap" Text="Søg sag" VerticalAlignment="Top" Width="320" Height="24"/>
-        <ComboBox HorizontalAlignment="Left" Margin="640,80,0,0" VerticalAlignment="Top" Width="72" Height="24" Tag=""/>
+        <Button x:Name="btnCreateBicycleCase" Content="Opret sag" HorizontalAlignment="Left" Margin="160,80,0,0" VerticalAlignment="Top" Height="24" Width="80" Click="btnCreateBicycleCase_Click"/>
+        <Image x:Name="imgLogo" HorizontalAlignment="Left" Height="100" Margin="20,24,0,0" VerticalAlignment="Top" Width="100" Source="/IMG/VEKTOlogo.png"/>
+        <TextBox x:Name="btnSearch" HorizontalAlignment="Left" Margin="280,80,0,0" TextWrapping="Wrap" Text="Søg sag" VerticalAlignment="Top" Width="380" Height="24"/>
+        <ComboBox x:Name="cbSort" HorizontalAlignment="Left" Margin="700,80,0,0" VerticalAlignment="Top" Width="80" Height="24" Tag=""/>
+        <ListBox x:Name="lbBicycleCaseList" d:ItemsSource="{d:SampleData ItemCount=5}" Margin="20,129,20,30"/>
     </Grid>
 </Window>
