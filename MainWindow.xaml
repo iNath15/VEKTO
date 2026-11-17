@@ -8,44 +8,44 @@
         Title="MainWindow" Height="650" Width="800">
     <Grid>
         <Button x:Name="btnCreateBicycleCase" 
-                Content="Opret sag" 
-                Height="24" 
-                Width="80" 
-                HorizontalAlignment="Left" 
-                VerticalAlignment="Top" 
-                Margin="160,80,0,0" 
-                Click="btnCreateBicycleCase_Click"/>
-        
+                   Content="Opret sag" 
+                   Height="24" 
+                   Width="80" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top" 
+                   Margin="160,80,0,0" 
+                   Click="btnCreateBicycleCase_Click"/>
+
         <Image x:Name="imgLogo" 
-               Height="100" 
-               Width="100" 
-               HorizontalAlignment="Left" 
-               VerticalAlignment="Top" 
-               Margin="20,24,0,0" 
-               Source="/IMG/VEKTOlogo.png"/>
-        
+                   Height="100" 
+                   Width="100" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top" 
+                   Margin="20,24,0,0" 
+                   Source="/IMG/VEKTOlogo.png"/>
+
         <TextBox x:Name="btnSearch" 
-                 Text="Søg sag" 
-                 Height="24"
-                 Width="380" 
-                 HorizontalAlignment="Left" 
-                 VerticalAlignment="Top" 
-                 TextWrapping="Wrap" 
-                 Margin="280,80,0,0"/>
-        
+                   Text="Søg sag" 
+                   Height="24"
+                   Width="380" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top" 
+                   TextWrapping="Wrap" 
+                   Margin="280,80,0,0"/>
+
         <ComboBox x:Name="cbSort" 
-                  Text="Sorter"
-                  Height="24" 
-                  Width="80" 
-                  HorizontalAlignment="Left" 
-                  VerticalAlignment="Top" 
-                  Margin="700,80,0,0" 
-                  Tag="" 
-                  IsEditable="True" 
-                  IsReadOnly="True"/>
+                   Text="Sorter"
+                   Height="24" 
+                   Width="80" 
+                   HorizontalAlignment="Left" 
+                   VerticalAlignment="Top" 
+                   Margin="700,80,0,0" 
+                   Tag="" 
+                   IsEditable="True" 
+                   IsReadOnly="True"/>
         
         <ListBox x:Name="lbBicycleCaseList" 
-                 d:ItemsSource="{d:SampleData ItemCount=5}" 
-                 Margin="20,129,20,30"/>
+                   d:ItemsSource="{d:SampleData ItemCount=5}" 
+                   Margin="20,129,20,30"/>
     </Grid>
 </Window>
