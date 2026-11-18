@@ -29,5 +29,21 @@ namespace VEKTO {
                 // Add BicycleCase to list
             }
         }
+
+        private void btnSearch_GotFocus(object sender, RoutedEventArgs e)
+        {
+            if (btnSearch.Text == "Søg sag")
+            {
+                btnSearch.Text = "";
+            }
+        }
+
+        private void btnSearch_LostFocus(object sender, RoutedEventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(btnSearch.Text))
+            {
+                btnSearch.Text = "Søg sag";
+            }
+        }
     }
 }

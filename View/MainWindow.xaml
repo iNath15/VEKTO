@@ -65,7 +65,9 @@
                      Height="45"
                      Margin="0,0,20,0"
                      VerticalAlignment="Center"
-                     VerticalContentAlignment="Center"/>
+                     VerticalContentAlignment="Center"
+                     GotFocus="btnSearch_GotFocus"
+                     LostFocus="btnSearch_LostFocus"/>
 
             <!-- Sortering -->
             <ComboBox x:Name="cbSort"
@@ -73,9 +75,17 @@
                       Width="120"
                       Height="45"
                       VerticalAlignment="Center"
+                      HorizontalContentAlignment="Left"
+                      VerticalContentAlignment="Center"
                       IsEditable="True"
                       IsReadOnly="True"
-                      Text="Sorter"/>
+                      Text="Sorter efter status">
+
+                <ComboBoxItem Content="Se alle"/>
+                <ComboBoxItem Content="Afsluttet"/>
+                <ComboBoxItem Content="Aktiv"/>
+                <ComboBoxItem Content="Afventer"/>
+            </ComboBox>
 
         </Grid>
 
