@@ -7,50 +7,92 @@
         mc:Ignorable="d"
         Title="MainWindow" 
         Height="650" 
-        Width="800"
-        MinHeight=""
-        MinWidth="">
-    
-    <Grid>
-        <Button x:Name="btnCreateBicycleCase" 
-                   Content="Opret sag" 
-                   Height="24" 
-                   Width="80" 
-                   HorizontalAlignment="Left" 
-                   VerticalAlignment="Top" 
-                   Margin="160,80,0,0" 
-                   Click="btnCreateBicycleCase_Click"/>
+        Width="1000"
+        MinHeight="650"
+        MinWidth="1000">
 
-        <Image x:Name="imgLogo" 
-                   Height="100" 
-                   Width="100" 
-                   HorizontalAlignment="Left" 
-                   VerticalAlignment="Top" 
-                   Margin="20,24,0,0" 
-                   Source="/IMG/VEKTOlogo.png"/>
+    <!-- Overordnet Grid -->
+    <Grid Margin="20">
 
-        <TextBox x:Name="btnSearch" 
-                   Text="Søg sag" 
-                   Height="24"
-                   Width="380" 
-                   HorizontalAlignment="Left" 
-                   VerticalAlignment="Top" 
-                   TextWrapping="Wrap" 
-                   Margin="280,80,0,0"/>
+        <Grid.RowDefinitions>
+            <!-- Header -->
+            <RowDefinition Height="Auto"/>
 
-        <ComboBox x:Name="cbSort" 
-                   Text="Sorter"
-                   Height="24" 
-                   Width="80" 
-                   HorizontalAlignment="Left" 
-                   VerticalAlignment="Top" 
-                   Margin="700,80,0,0" 
-                   Tag="" 
-                   IsEditable="True" 
-                   IsReadOnly="True"/>
-        
-        <ListBox x:Name="lbBicycleCaseList" 
-                   d:ItemsSource="{d:SampleData ItemCount=5}" 
-                   Margin="20,129,20,30"/>
+            <!-- Sagsliste -->
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- HEADER -->
+        <Grid Grid.Row="0"
+              Margin="0,0,0,20">
+
+            <Grid.ColumnDefinitions>
+                <!-- Logo -->
+                <ColumnDefinition Width="180"/>
+
+                <!-- Opret sag -->
+                <ColumnDefinition Width="Auto"/>
+
+                <!-- Søgefelt -->
+                <ColumnDefinition Width="*"/>
+
+                <!-- Sortering -->
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Logo -->
+            <Image x:Name="imgLogo"
+                   Grid.Column="0"
+                   Source="/IMG/VEKTOlogo.png"
+                   Height="100"
+                   HorizontalAlignment="Left"
+                   Stretch="Uniform"/>
+
+            <!-- Opret sag -->
+            <Button x:Name="btnCreateBicycleCase"
+                    Grid.Column="1"
+                    Content="Opret cykelsag"
+                    Width="140"
+                    Height="45"
+                    Margin="10,0,20,0"
+                    VerticalAlignment="Center"
+                    Click="btnCreateBicycleCase_Click"/>
+
+            <!-- Søgefelt -->
+            <TextBox x:Name="btnSearch"
+                     Grid.Column="2"
+                     Text="Søg sag"
+                     Height="45"
+                     Margin="0,0,20,0"
+                     VerticalAlignment="Center"
+                     VerticalContentAlignment="Center"/>
+
+            <!-- Sortering -->
+            <ComboBox x:Name="cbSort"
+                      Grid.Column="3"
+                      Width="120"
+                      Height="45"
+                      VerticalAlignment="Center"
+                      IsEditable="True"
+                      IsReadOnly="True"
+                      Text="Sorter"/>
+
+        </Grid>
+
+        <!-- SAGSLISTE -->
+        <ListBox x:Name="lbBicycleCaseList"
+                 Grid.Row="1"
+                 HorizontalContentAlignment="Stretch"
+                 BorderThickness="0"
+                 d:ItemsSource="{d:SampleData ItemCount=5}">
+
+            <ListBox.ItemsPanel>
+                <ItemsPanelTemplate>
+                    <UniformGrid Columns="2"/>
+                </ItemsPanelTemplate>
+            </ListBox.ItemsPanel>
+
+        </ListBox>
+
     </Grid>
 </Window>
