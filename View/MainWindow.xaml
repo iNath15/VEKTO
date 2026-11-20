@@ -50,20 +50,28 @@
 
             <!-- Opret sag -->
             <Button x:Name="btnCreateBicycleCase"
-                    Grid.Column="1"
                     Content="Opret cykelsag"
                     Width="140"
-                    Height="45"
-                    Margin="10,0,20,0"
+                    Height="44"
+                    Margin="136,0,564,0"
                     VerticalAlignment="Center"
-                    Click="btnCreateBicycleCase_Click"/>
+                    Click="btnCreateBicycleCase_Click" Grid.ColumnSpan="3"/>
+            <!-- Opret kunde -->
+            <Button x:Name="btnCreateKunde"
+                    Content="Opret kunde"
+                    Width="140"
+                    Height="44" 
+                    Margin="136,0,384,0"
+                    VerticalAlignment="Center"
+                    Click="btnCreateKunde_Click"
+                    Grid.Column="2"/>
 
             <!-- Søgefelt -->
             <TextBox x:Name="btnSearch"
                      Grid.Column="2"
                      Text="Søg sag"
-                     Height="45"
-                     Margin="0,0,20,0"
+                     Height="44"
+                     Margin="330,0,20,0"
                      VerticalAlignment="Center"
                      VerticalContentAlignment="Center"
                      GotFocus="btnSearch_GotFocus"

@@ -45,5 +45,10 @@ namespace VEKTO {
                 btnSearch.Text = "Søg sag";
             }
         }
+
+        private void btnCreateKunde_Click(object sender, RoutedEventArgs e)
+        {
+            CreateCustomer winCreate = new CreateCustomer();
+        }
     }
 }
