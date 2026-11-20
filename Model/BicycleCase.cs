@@ -6,6 +6,7 @@ namespace VEKTO
 {
     internal class BicycleCase
     {
+        public string BicDisc { get; set; }
         public int CaseId { get; }
         public int BicycleId { get; }
 
