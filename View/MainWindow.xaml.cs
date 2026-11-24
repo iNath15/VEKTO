@@ -49,6 +49,10 @@ namespace VEKTO {
         private void btnCreateKunde_Click(object sender, RoutedEventArgs e)
         {
             CreateCustomer winCreate = new CreateCustomer();
+
+            if (winCreate.ShowDialog() == true) {
+                // Add customer to list
+            }
         }
     }
 }

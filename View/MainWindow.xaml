@@ -28,16 +28,16 @@
 
             <Grid.ColumnDefinitions>
                 <!-- Logo -->
-                <ColumnDefinition Width="180"/>
-
-                <!-- Opret sag -->
+                <ColumnDefinition Width="120"/>
+                <!-- Opret cykelsag -->
                 <ColumnDefinition Width="Auto"/>
-
-                <!-- Søgefelt -->
+                <!-- Opret kunde -->
+                <ColumnDefinition Width="Auto"/>
+                <!-- Søgefelt (stretches) -->
                 <ColumnDefinition Width="*"/>
-
                 <!-- Sortering -->
                 <ColumnDefinition Width="Auto"/>
+                
             </Grid.ColumnDefinitions>
 
             <!-- Logo -->
@@ -50,28 +50,29 @@
 
             <!-- Opret sag -->
             <Button x:Name="btnCreateBicycleCase"
+                    Grid.Column="1"
                     Content="Opret cykelsag"
-                    Width="140"
+                    Width="100"
                     Height="44"
-                    Margin="136,0,564,0"
+                    Margin="0,0,10,0"
                     VerticalAlignment="Center"
-                    Click="btnCreateBicycleCase_Click" Grid.ColumnSpan="3"/>
+                    Click="btnCreateBicycleCase_Click"/>
             <!-- Opret kunde -->
             <Button x:Name="btnCreateKunde"
+                    Grid.Column="2"
                     Content="Opret kunde"
-                    Width="140"
+                    Width="100"
                     Height="44" 
-                    Margin="136,0,384,0"
+                    Margin="0,0,20,0"
                     VerticalAlignment="Center"
-                    Click="btnCreateKunde_Click"
-                    Grid.Column="2"/>
+                    Click="btnCreateKunde_Click"/>
 
             <!-- Søgefelt -->
             <TextBox x:Name="btnSearch"
-                     Grid.Column="2"
+                     Grid.Column="3"
                      Text="Søg sag"
                      Height="44"
-                     Margin="330,0,20,0"
+                     Margin="0,0,20,0"
                      VerticalAlignment="Center"
                      VerticalContentAlignment="Center"
                      GotFocus="btnSearch_GotFocus"
@@ -79,7 +80,7 @@
 
             <!-- Sortering -->
             <ComboBox x:Name="cbSort"
-                      Grid.Column="3"
+                      Grid.Column="4"
                       Width="120"
                       Height="45"
                       VerticalAlignment="Center"
