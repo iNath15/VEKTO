@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace VEKTO
+namespace VEKTO.ViewModel
 {
-    internal class Repair
+    public class ModifyBicycleCaseViewModel
     {
     }
 }

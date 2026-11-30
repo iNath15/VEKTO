@@ -2,15 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace VEKTO
+namespace VEKTO.Model
 {
-    internal class Employee
+    public class Employee
     {
-        public string Name { get; }
-
-        public Employee(string name)
-        {
-            Name = name;
-        }
     }
 }

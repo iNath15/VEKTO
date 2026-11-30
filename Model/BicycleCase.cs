@@ -2,18 +2,9 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace VEKTO
+namespace VEKTO.Model
 {
-    internal class BicycleCase
+    public class BicycleCase
     {
-        public string BicDisc { get; set; }
-        public int CaseId { get; }
-        public int BicycleId { get; }
-
-        public BicycleCase(int caseId, int bicycleId)
-        {
-            CaseId = caseId;
-            BicycleId= bicycleId;
-        }
     }
 }
