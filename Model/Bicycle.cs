@@ -8,13 +8,13 @@ namespace VEKTO.Model
     {
 
         public string Brand { get; private set; }
-        public string Model { get; private set; }
+        public int BikeID { get; private set; }
         public string BicycleType { get; private set; }
 
-        public Bicycle(string brand, string model, string bicycleType)
+        public Bicycle(string brand, int bikeID, string bicycleType)
         {
             Brand = brand;
-            Model = model;
+            BikeID = bikeID;
             BicycleType = bicycleType;
         }
         
