@@ -58,7 +58,7 @@
                     VerticalAlignment="Center"
                     Click="btnCreateBicycleCase_Click"/>
             <!-- Opret kunde -->
-            <Button x:Name="btnCreateKunde"
+            <Button x:Name="btnCreateCustomer"
                     Grid.Column="2"
                     Content="Opret kunde"
                     Width="100"

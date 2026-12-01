@@ -5,15 +5,18 @@ using System.IO;
 using System.Text;
 
 namespace VEKTO.Model {
-    internal static class FileHandler {
-
-        public static List<string> Read(string filePath) {
+    internal static class FileHandler 
+    {
+        public static List<string> Read(string filePath) 
+        {
 
             List<string> lines = [];
 
-            using (StreamReader sr = new StreamReader(filePath)) {
+            using (StreamReader sr = new StreamReader(filePath)) 
+            {
                 string line;
-                while ((line = sr.ReadLine()) != null) {
+                while ((line = sr.ReadLine()) != null) 
+                {
                     lines.Add(line);
                 }
             }
@@ -21,10 +24,13 @@ namespace VEKTO.Model {
             return lines;
         }
 
-        public static void Write(string filePath, List<string> lines) {
-            using (StreamWriter sw = new StreamWriter(filePath)) {
+        public static void Write(string filePath, List<string> lines) 
+        {
+            using (StreamWriter sw = new StreamWriter(filePath)) 
+            {
 
-                foreach (string line in lines) {
+                foreach (string line in lines) 
+                {
                     sw.WriteLine(line);
                 }
             }

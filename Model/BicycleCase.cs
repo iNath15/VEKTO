@@ -20,7 +20,6 @@ namespace VEKTO.Model
         public Status CaseStatus { get; private set; }
         public Employee Responsible { get; private set; }
         public DateTime DateComplete { get; private set; }
-
         private DateTime dateCreated;
         public DateTime DateCreated
         {
