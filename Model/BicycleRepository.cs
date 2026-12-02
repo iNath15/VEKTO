@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VEKTO.Model
+﻿namespace VEKTO.Model
 {
     public class BicycleRepository
     {
@@ -40,7 +36,6 @@ namespace VEKTO.Model
             {
                 lines.Add($"{bicycle.Brand};{bicycle.BikeID}");
             }
-
             FileHandler.Write("./Data/Bicycles.csv", lines);
         }
     }

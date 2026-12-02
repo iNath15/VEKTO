@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Configuration.Internal;
-using System.IO;
-using System.Text;
+﻿using System.IO;
 
-namespace VEKTO.Model {
+namespace VEKTO.Model 
+{
     internal static class FileHandler 
     {
         public static List<string> Read(string filePath) 
         {
-
             List<string> lines = [];
 
             using (StreamReader sr = new StreamReader(filePath)) 
@@ -20,7 +16,6 @@ namespace VEKTO.Model {
                     lines.Add(line);
                 }
             }
-
             return lines;
         }
 
@@ -28,7 +23,6 @@ namespace VEKTO.Model {
         {
             using (StreamWriter sw = new StreamWriter(filePath)) 
             {
-
                 foreach (string line in lines) 
                 {
                     sw.WriteLine(line);

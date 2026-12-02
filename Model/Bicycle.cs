@@ -1,12 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VEKTO.Model
+﻿namespace VEKTO.Model
 {
     public class Bicycle
     {
-
         public string Brand { get; private set; }
         public int BikeID { get; private set; }
         public Customer Owner { get; private set; }
@@ -16,7 +11,6 @@ namespace VEKTO.Model
             Brand = brand;
             BikeID = bikeID;
             Owner = owner;
-        }
-        
+        }   
     }
 }

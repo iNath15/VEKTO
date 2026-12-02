@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VEKTO.Model
+﻿namespace VEKTO.Model
 {
     public class CustomerRepository
     {
@@ -13,8 +9,8 @@ namespace VEKTO.Model
             Load();
         }
 
-        // Garanteret fejl hvis ny kunde får tilknyttet en gammel kundes id (hvis kunden slettes)
-        // En bicyclecase indeholder det gamle id --> bliver tilknyttet den nye kunde
+        // Garanteret fejl --> hvis gammel kunde slettes & ny kunde tilknyttes gammel kundes ID
+        // En bicyclecase med gammelt ID --> tilknyttes den nye kunde (fejl)
         public Customer AddCustomer(string name, string phoneNumber)
         {
             int newID = 0;

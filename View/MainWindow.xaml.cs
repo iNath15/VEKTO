@@ -1,13 +1,9 @@
 ﻿using System.Windows;
 using VEKTO.ViewModel;
 using Wpf.Ui.Controls;
-using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace VEKTO 
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : FluentWindow
     {
         private MainWindowViewModel vm;

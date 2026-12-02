@@ -4,9 +4,6 @@ using Wpf.Ui.Controls;
 
 namespace VEKTO
 {
-    /// <summary>
-    /// Interaction logic for CreateCustomer.xaml
-    /// </summary>
     public partial class CreateCustomer : FluentWindow
     {
         private CreateCustomerViewModel vm;

@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace VEKTO.Model
+﻿namespace VEKTO.Model
 {
     public class Customer
     {
@@ -16,7 +12,5 @@ namespace VEKTO.Model
             PhoneNumber = phoneNumber;
             CustomerID = customerID;
         }
-
-
     }
 }

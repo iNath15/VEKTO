@@ -20,12 +20,12 @@ namespace VEKTO.ViewModel
         {
             if (string.IsNullOrWhiteSpace(Name) || Name.Contains(";")) 
             {
-                return "Name is empty or contains ';'";
+                return "Navnet er tomt eller indeholder ';'";
             }
 
             if (string.IsNullOrWhiteSpace(PhoneNumber)) 
             {
-                return "Phone number cannot be empty";
+                return "Telefonnummeret må ikke været tomt";
             }
             else if (PhoneNumber.All(char.IsDigit) || PhoneNumber.StartsWith('+') && PhoneNumber.Substring(1).All(char.IsDigit)) 
             {
@@ -33,7 +33,7 @@ namespace VEKTO.ViewModel
             }
             else 
             {
-                return "Phone number may only contain numbers or start with '+'";
+                return "Telefonnummeret må kun indeholde cifre og må starte med '+'";
             }
 
             return null;

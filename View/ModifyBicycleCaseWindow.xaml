@@ -1,23 +1,18 @@
 ﻿<ui:FluentWindow x:Class="VEKTO.Modify_BicycleCase"
-        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:VEKTO"
-        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
-        mc:Ignorable="d"
-        Title="Rediger cykelsag"
-        ExtendsContentIntoTitleBar="True"
-        Height="650"
-        Width="600"
-        MinHeight="650"
-        MinWidth="600"
-        ResizeMode="CanResize"
-        WindowStartupLocation="CenterOwner">
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 Title="Rediger cykelsag"
+                 ExtendsContentIntoTitleBar="True"
+                 ResizeMode="CanResize"
+                 Height="650"
+                 Width="600"
+                 MinHeight="650"
+                 MinWidth="600"
+                 WindowStartupLocation="CenterOwner">
 
     <!-- Overordnet Grid -->
     <Grid>
-
         <Grid.RowDefinitions>
             <!-- Titelbar -->
             <RowDefinition Height="Auto"/>
@@ -26,14 +21,11 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- TITELBAR -->
-        <ui:TitleBar Grid.Row="0"
-                     Title="Rediger cykelsag"/>
+        <!-- Titelbar -->
+        <ui:TitleBar Title="Rediger cykelsag"/>
 
-        <!-- INDHOLD -->
-        <Grid Grid.Row="1"
-              Margin="20">
-
+        <!-- Indhold -->
+        <Grid Grid.Row="1" Margin="20">
             <Grid.RowDefinitions>
                 <!-- Logo -->
                 <RowDefinition Height="Auto"/>
@@ -58,25 +50,25 @@
             </Grid.RowDefinitions>
 
             <Grid.ColumnDefinitions>
-                <ColumnDefinition Width="Auto"
-                                  MinWidth="90"/>
+                <!-- Labels -->
+                <ColumnDefinition Width="Auto" MinWidth="90"/>
+
+                <!-- Indtastningsfelter -->
                 <ColumnDefinition Width="*"/>
             </Grid.ColumnDefinitions>
 
-            <!-- LOGO -->
+            <!-- Logo -->
             <Image x:Name="imgLogo"
-                   Grid.Row="0"
                    Grid.ColumnSpan="2"
+                   Source="/IMG/VEKTOlogo.png"
                    Width="100"
                    Height="100"
                    HorizontalAlignment="Left"
                    Stretch="Uniform"
-                   Margin="0,0,0,20"
-                   Source="/IMG/VEKTOlogo.png"/>
+                   Margin="0,0,0,20"/>
 
-            <!-- NAVN -->
+            <!-- Navn -->
             <Label Grid.Row="1"
-                   Grid.Column="0"
                    Content="Navn:"
                    Margin="0,0,10,15"
                    VerticalAlignment="Center"/>
@@ -88,9 +80,8 @@
                      Margin="0,0,0,15"
                      VerticalContentAlignment="Center"/>
 
-            <!-- TELEFON -->
+            <!-- Telefon -->
             <Label Grid.Row="2"
-                   Grid.Column="0"
                    Content="Tlf.:"
                    Margin="0,0,10,15"
                    VerticalAlignment="Center"/>
@@ -102,47 +93,43 @@
                      Margin="0,0,0,15"
                      VerticalContentAlignment="Center"/>
 
-            <!-- SERVICE OG MEDARBEJDER -->
+            <!-- Service og medarbejder -->
             <Grid Grid.Row="3"
                   Grid.Column="1"
                   Margin="0,0,0,15">
 
                 <Grid.ColumnDefinitions>
+                    <!-- Service -->
                     <ColumnDefinition Width="*"/>
+
+                    <!-- Medarbejder -->
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Servicetype -->
-                <StackPanel Grid.Column="0"
-                            Margin="0,0,5,0">
-
+                <StackPanel Margin="0,0,5,0">
                     <TextBlock Text="Servicetype"
                                Margin="0,0,0,5"/>
 
                     <ComboBox x:Name="cbServiceType"
                               MinHeight="40"
                               VerticalContentAlignment="Center"/>
-
                 </StackPanel>
 
                 <!-- Medarbejder -->
                 <StackPanel Grid.Column="1"
                             Margin="5,0,0,0">
-
                     <TextBlock Text="Medarbejder"
                                Margin="0,0,0,5"/>
 
                     <ComboBox x:Name="cbEmployee"
                               MinHeight="40"
                               VerticalContentAlignment="Center"/>
-
                 </StackPanel>
-
             </Grid>
 
-            <!-- BESKRIVELSE -->
+            <!-- Beskrivelse -->
             <Label Grid.Row="4"
-                   Grid.Column="0"
                    Content="Beskrivelse:"
                    VerticalAlignment="Top"
                    Margin="0,0,10,0"/>
@@ -158,59 +145,56 @@
                      VerticalContentAlignment="Top"
                      VerticalScrollBarVisibility="Auto"/>
 
-            <!-- DATOER OG STATUS -->
+            <!-- Datoer og status -->
             <Grid Grid.Row="5"
                   Grid.Column="1"
                   Margin="0,0,0,20">
 
                 <Grid.ColumnDefinitions>
+                    <!-- Oprettelsesdato -->
                     <ColumnDefinition Width="*"/>
+
+                    <!-- Afslutningsdato -->
                     <ColumnDefinition Width="*"/>
+
+                    <!-- Status -->
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
                 <!-- Oprettelsesdato -->
-                <StackPanel Grid.Column="0"
-                            Margin="0,0,5,0">
-
+                <StackPanel Margin="0,0,5,0">
                     <TextBlock Text="Oprettet"
                                Margin="0,0,0,5"/>
 
                     <TextBox x:Name="tbDateCreated"
                              MinHeight="40"
                              VerticalContentAlignment="Center"/>
-
                 </StackPanel>
 
                 <!-- Afslutningsdato -->
                 <StackPanel Grid.Column="1"
                             Margin="5,0,5,0">
-
                     <TextBlock Text="Afsluttet"
                                Margin="0,0,0,5"/>
 
                     <TextBox x:Name="tbDateFinished"
                              MinHeight="40"
                              VerticalContentAlignment="Center"/>
-
                 </StackPanel>
 
                 <!-- Status -->
                 <StackPanel Grid.Column="2"
                             Margin="5,0,0,0">
-
                     <TextBlock Text="Status"
                                Margin="0,0,0,5"/>
 
                     <ComboBox x:Name="cbStatus"
                               MinHeight="40"
                               VerticalContentAlignment="Center"/>
-
                 </StackPanel>
-
             </Grid>
 
-            <!-- KNAPPER -->
+            <!-- Knapper -->
             <StackPanel Grid.Row="6"
                         Grid.ColumnSpan="2"
                         Orientation="Horizontal"
@@ -234,9 +218,6 @@
                            Padding="16,8"/>
 
             </StackPanel>
-
         </Grid>
-
     </Grid>
-
 </ui:FluentWindow>
