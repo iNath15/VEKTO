@@ -21,7 +21,8 @@ namespace VEKTO.ViewModel
             Customers = new ObservableCollection<Customer>(customerRepo.GetAll());
         }
 
-        public CreateCustomerViewModel NewCustomerVM() {
+        public CreateCustomerViewModel NewCustomerVM() 
+        {
             return new CreateCustomerViewModel(customerRepo);
         }
 

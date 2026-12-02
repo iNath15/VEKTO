@@ -1,21 +1,14 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
-using VEKTO.Model;
+﻿using System.Windows;
 using VEKTO.ViewModel;
+using Wpf.Ui.Controls;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
-namespace VEKTO {
+namespace VEKTO 
+{
     /// <summary>
     /// Interaction logic for MainWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window 
+    public partial class MainWindow : FluentWindow
     {
         private MainWindowViewModel vm;
 
@@ -32,7 +25,7 @@ namespace VEKTO {
 
             if (winCreate.ShowDialog() == true)
             {
-                // Add BicycleCase to list
+                
             }
         }
 
@@ -54,10 +47,22 @@ namespace VEKTO {
 
         private void btnCreateKunde_Click(object sender, RoutedEventArgs e)
         {
-            CreateCustomer winCreate = new CreateCustomer(vm.NewCustomerVM());
+            CreateCustomerViewModel createVM = vm.NewCustomerVM();
 
-            if (winCreate.ShowDialog() == true) {
-                // Add customer to list
+            CreateCustomer winCreate = new CreateCustomer(createVM);
+
+            if (winCreate.ShowDialog() == true) 
+            {
+                var messageBox = new Wpf.Ui.Controls.MessageBox
+                {
+                    Title = "Bekræftelse",
+                    Content = $"{createVM.Name} er nu oprettet",
+                    CloseButtonText = "OK",
+                    Owner = this
+                };
+                messageBox.ShowDialogAsync();
+
+                return;
             }
         }
     }

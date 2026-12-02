@@ -1,117 +1,154 @@
-﻿<Window x:Class="VEKTO.MainWindow"
+﻿<ui:FluentWindow x:Class="VEKTO.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:VEKTO"
+        xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
         mc:Ignorable="d"
-        Title="MainWindow" 
-        Height="650" 
+        Title="VEKTO"
+        ExtendsContentIntoTitleBar="True"
+        ResizeMode="CanResize"
+        Height="650"
         Width="1000"
         MinHeight="650"
         MinWidth="1000">
 
     <!-- Overordnet Grid -->
-    <Grid Margin="20">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="53*"/>
+            <ColumnDefinition Width="948*"/>
+        </Grid.ColumnDefinitions>
 
         <Grid.RowDefinitions>
-            <!-- Header -->
+            <!-- Titelbar -->
             <RowDefinition Height="Auto"/>
 
-            <!-- Sagsliste -->
+            <!-- Applikationens indhold -->
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <!-- HEADER -->
-        <Grid Grid.Row="0"
-              Margin="0,0,0,20">
+        <!-- TITELBAR -->
+        <ui:TitleBar
+                     Grid.ColumnSpan="2" VerticalAlignment="Center" Height="30"/>
 
-            <Grid.ColumnDefinitions>
+        <!-- APPLIKATIONENS INDHOLD -->
+        <Grid Grid.Row="1"
+              Margin="20,0,20,20" Grid.ColumnSpan="2">
+
+            <Grid.RowDefinitions>
+                <!-- Header -->
+                <RowDefinition Height="Auto"/>
+
+                <!-- Sagsliste -->
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- HEADER -->
+            <Grid Grid.Row="0"
+                  Margin="0,0,0,20">
+
+                <Grid.ColumnDefinitions>
+                    <!-- Logo -->
+                    <ColumnDefinition Width="120"/>
+
+                    <!-- Opret cykelsag -->
+                    <ColumnDefinition Width="Auto"/>
+
+                    <!-- Opret kunde -->
+                    <ColumnDefinition Width="Auto"/>
+
+                    <!-- Søgefelt -->
+                    <ColumnDefinition Width="*"/>
+
+                    <!-- Sortering -->
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
                 <!-- Logo -->
-                <ColumnDefinition Width="120"/>
-                <!-- Opret cykelsag -->
-                <ColumnDefinition Width="Auto"/>
+                <Image x:Name="imgLogo"
+                       Grid.Column="0"
+                       Source="/IMG/VEKTOlogo.png"
+                       Height="60"
+                       HorizontalAlignment="Left"
+                       Stretch="Uniform"/>
+
+                <!-- Opret sag -->
+                <Button x:Name="btnCreateBicycleCase"
+                        Grid.Column="1"
+                        Content="Opret cykelsag"
+                        MinWidth="140"
+                        MinHeight="44"
+                        Padding="16,8"
+                        Margin="0,0,10,0"
+                        VerticalAlignment="Center"
+                        Click="btnCreateBicycleCase_Click"/>
+
                 <!-- Opret kunde -->
-                <ColumnDefinition Width="Auto"/>
-                <!-- Søgefelt (stretches) -->
-                <ColumnDefinition Width="*"/>
+                <Button x:Name="btnCreateCustomer"
+                        Grid.Column="2"
+                        Content="Opret kunde"
+                        MinWidth="130"
+                        MinHeight="44"
+                        Padding="16,8"
+                        Margin="0,0,20,0"
+                        VerticalAlignment="Center"
+                        Click="btnCreateKunde_Click"/>
+
+                <!-- Søgefelt -->
+                <TextBox x:Name="btnSearch"
+                         Grid.Column="3"
+                         Text="Søg sag"
+                         MinHeight="44"
+                         MinWidth="100"
+                         Margin="0,0,20,0"
+                         VerticalAlignment="Center"
+                         VerticalContentAlignment="Center"
+                         GotFocus="btnSearch_GotFocus"
+                         LostFocus="btnSearch_LostFocus"/>
+
                 <!-- Sortering -->
-                <ColumnDefinition Width="Auto"/>
-                
-            </Grid.ColumnDefinitions>
+                <ComboBox x:Name="cbSort"
+                          Grid.Column="4"
+                          MinWidth="180"
+                          MinHeight="44"
+                          VerticalAlignment="Center"
+                          HorizontalContentAlignment="Left"
+                          VerticalContentAlignment="Center"
+                          IsEditable="True"
+                          IsReadOnly="True"
+                          Text="Sorter efter status">
 
-            <!-- Logo -->
-            <Image x:Name="imgLogo"
-                   Grid.Column="0"
-                   Source="/IMG/VEKTOlogo.png"
-                   Height="100"
-                   HorizontalAlignment="Left"
-                   Stretch="Uniform"/>
+                    <ComboBoxItem Content="Se alle"/>
+                    <ComboBoxItem Content="Afsluttet"/>
+                    <ComboBoxItem Content="Aktiv"/>
+                    <ComboBoxItem Content="Afventer"/>
 
-            <!-- Opret sag -->
-            <Button x:Name="btnCreateBicycleCase"
-                    Grid.Column="1"
-                    Content="Opret cykelsag"
-                    Width="100"
-                    Height="44"
-                    Margin="0,0,10,0"
-                    VerticalAlignment="Center"
-                    Click="btnCreateBicycleCase_Click"/>
-            <!-- Opret kunde -->
-            <Button x:Name="btnCreateCustomer"
-                    Grid.Column="2"
-                    Content="Opret kunde"
-                    Width="100"
-                    Height="44" 
-                    Margin="0,0,20,0"
-                    VerticalAlignment="Center"
-                    Click="btnCreateKunde_Click"/>
+                </ComboBox>
 
-            <!-- Søgefelt -->
-            <TextBox x:Name="btnSearch"
-                     Grid.Column="3"
-                     Text="Søg sag"
-                     Height="44"
-                     Margin="0,0,20,0"
-                     VerticalAlignment="Center"
-                     VerticalContentAlignment="Center"
-                     GotFocus="btnSearch_GotFocus"
-                     LostFocus="btnSearch_LostFocus"/>
+            </Grid>
 
-            <!-- Sortering -->
-            <ComboBox x:Name="cbSort"
-                      Grid.Column="4"
-                      Width="120"
-                      Height="45"
-                      VerticalAlignment="Center"
-                      HorizontalContentAlignment="Left"
-                      VerticalContentAlignment="Center"
-                      IsEditable="True"
-                      IsReadOnly="True"
-                      Text="Sorter efter status">
+            <!-- SAGSLISTE -->
+            <ListBox x:Name="lbBicycleCaseList"
+                     Grid.Row="1"
+                     HorizontalContentAlignment="Stretch"
+                     BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     d:ItemsSource="{d:SampleData ItemCount=5}">
 
-                <ComboBoxItem Content="Se alle"/>
-                <ComboBoxItem Content="Afsluttet"/>
-                <ComboBoxItem Content="Aktiv"/>
-                <ComboBoxItem Content="Afventer"/>
-            </ComboBox>
+                <ListBox.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="2"/>
+                    </ItemsPanelTemplate>
+                </ListBox.ItemsPanel>
+
+            </ListBox>
 
         </Grid>
 
-        <!-- SAGSLISTE -->
-        <ListBox x:Name="lbBicycleCaseList"
-                 Grid.Row="1"
-                 HorizontalContentAlignment="Stretch"
-                 BorderThickness="0"
-                 d:ItemsSource="{d:SampleData ItemCount=5}">
-
-            <ListBox.ItemsPanel>
-                <ItemsPanelTemplate>
-                    <UniformGrid Columns="2"/>
-                </ItemsPanelTemplate>
-            </ListBox.ItemsPanel>
-
-        </ListBox>
-
     </Grid>
-</Window>
+
+</ui:FluentWindow>
+

@@ -11,22 +11,28 @@ namespace VEKTO.ViewModel
         public string Name { get; set; } = "";
         public string PhoneNumber { get; set; } = "";
 
-        public CreateCustomerViewModel(CustomerRepository customerRepo) {
+        public CreateCustomerViewModel(CustomerRepository customerRepo) 
+        {
             this.customerRepo = customerRepo;
         }
 
-        public string Create() {
-            if (string.IsNullOrWhiteSpace(Name) || Name.Contains(";")) {
+        public string Create() 
+        {
+            if (string.IsNullOrWhiteSpace(Name) || Name.Contains(";")) 
+            {
                 return "Name is empty or contains ';'";
             }
 
-            if (string.IsNullOrWhiteSpace(PhoneNumber)) {
+            if (string.IsNullOrWhiteSpace(PhoneNumber)) 
+            {
                 return "Phone number cannot be empty";
             }
-            else if (PhoneNumber.All(char.IsDigit) || PhoneNumber.StartsWith('+') && PhoneNumber.Substring(1).All(char.IsDigit)) {
+            else if (PhoneNumber.All(char.IsDigit) || PhoneNumber.StartsWith('+') && PhoneNumber.Substring(1).All(char.IsDigit)) 
+            {
                 customerRepo.AddCustomer(Name, PhoneNumber);
             }
-            else {
+            else 
+            {
                 return "Phone number may only contain numbers or start with '+'";
             }
 

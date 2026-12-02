@@ -1,22 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Shapes;
+﻿using System.Windows;
 using VEKTO.ViewModel;
+using Wpf.Ui.Controls;
 
 namespace VEKTO
 {
     /// <summary>
     /// Interaction logic for CreateCustomer.xaml
     /// </summary>
-    public partial class CreateCustomer : Window
+    public partial class CreateCustomer : FluentWindow
     {
         private CreateCustomerViewModel vm;
 
@@ -27,13 +18,28 @@ namespace VEKTO
             DataContext = vm;
         }
 
-        private void btnCreate_Click(object sender, RoutedEventArgs e) {
+        private async void btnCreate_Click(object sender, RoutedEventArgs e) 
+        {
             string error = vm.Create();
-            if (error != null) {
-                MessageBox.Show(error);
+            if (error != null) 
+            {
+                var messageBox = new Wpf.Ui.Controls.MessageBox
+                {
+                    Title = "Fejl ved oprettelse",
+                    Content = error,
+                    CloseButtonText = "OK",
+                    Owner = this
+                };
+                await messageBox.ShowDialogAsync();
+
                 return;
             }
             DialogResult = true;
+        }
+
+        private void btnCancel_Click(object sender, RoutedEventArgs e)
+        {
+            DialogResult = false;
         }
     }
 }
