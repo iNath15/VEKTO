@@ -9,6 +9,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 using VEKTO.Model;
+using VEKTO.ViewModel;
 
 namespace VEKTO {
     /// <summary>
@@ -16,9 +17,13 @@ namespace VEKTO {
     /// </summary>
     public partial class MainWindow : Window 
     {
+        private MainWindowViewModel vm;
+
         public MainWindow() 
         {
             InitializeComponent();
+            vm = new MainWindowViewModel();
+            DataContext = vm;
         }
 
         private void btnCreateBicycleCase_Click(object sender, RoutedEventArgs e)
@@ -49,7 +54,7 @@ namespace VEKTO {
 
         private void btnCreateKunde_Click(object sender, RoutedEventArgs e)
         {
-            CreateCustomer winCreate = new CreateCustomer();
+            CreateCustomer winCreate = new CreateCustomer(vm.NewCustomerVM());
 
             if (winCreate.ShowDialog() == true) {
                 // Add customer to list

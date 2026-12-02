@@ -15,10 +15,14 @@ namespace VEKTO.ViewModel
 
         public ObservableCollection<Customer> Customers { get; }
 
-        public MainWindowViewModel(CustomerRepository customerRepo)
+        public MainWindowViewModel()
         {
-            this.customerRepo = customerRepo;
+            customerRepo = new CustomerRepository();
             Customers = new ObservableCollection<Customer>(customerRepo.GetAll());
+        }
+
+        public CreateCustomerViewModel NewCustomerVM() {
+            return new CreateCustomerViewModel(customerRepo);
         }
 
         public void AddCustomer(string name, string phoneNumber)

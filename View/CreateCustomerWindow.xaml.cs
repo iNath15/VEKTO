@@ -26,5 +26,14 @@ namespace VEKTO
             this.vm = vm;
             DataContext = vm;
         }
+
+        private void btnCreate_Click(object sender, RoutedEventArgs e) {
+            string error = vm.Create();
+            if (error != null) {
+                MessageBox.Show(error);
+                return;
+            }
+            DialogResult = true;
+        }
     }
 }
