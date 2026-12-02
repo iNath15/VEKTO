@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using VEKTO.ViewModel;
 
 namespace VEKTO
 {
@@ -17,9 +18,13 @@ namespace VEKTO
     /// </summary>
     public partial class CreateCustomer : Window
     {
-        public CreateCustomer()
+        private CreateCustomerViewModel vm;
+
+        public CreateCustomer(CreateCustomerViewModel vm)
         {
             InitializeComponent();
+            this.vm = vm;
+            DataContext = vm;
         }
     }
 }
