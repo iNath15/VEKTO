@@ -15,18 +15,22 @@
         public Status CaseStatus { get; private set; }
         public Employee Responsible { get; private set; }
         public DateTime DateComplete { get; private set; }
-        private DateTime dateCreated;
-        public DateTime DateCreated
-        {
-            get { return dateCreated; }
-            set { dateCreated = DateTime.Now; }
-        }
+        public DateTime DateCreated { get; private set; }
 
-        public BicycleCase(int caseNumber, string repDesc, Status caseStatus, DateTime dateComplete)
+        public BicycleCase(int caseNumber, string repDesc, Status caseStatus, DateTime dateComplete, DateTime dateCreated)
         {
             CaseNumber = caseNumber;
             RepairDescription = repDesc;
             CaseStatus = caseStatus;
+            DateCreated = dateCreated;
+            DateComplete = dateComplete;
+        }
+
+        public BicycleCase(int caseNumber, string repDesc, Status caseStatus, DateTime dateComplete) {
+            CaseNumber = caseNumber;
+            RepairDescription = repDesc;
+            CaseStatus = caseStatus;
+            DateCreated = DateTime.Now;
             DateComplete = dateComplete;
         }
 

@@ -25,7 +25,8 @@
             foreach (string line in FileHandler.Read("./Data/Bicycles.csv"))
             {
                 string[] parts = line.Split(';');
-                //Bicycles.Add(new Bicycle(parts[0], int.Parse(parts[1]), GetFromID(int.Parse(parts[2]))));
+                // uh fuck, tror vi skal lave en isntance
+                // Bicycles.Add(new Bicycle(parts[0], int.Parse(parts[1]), GetFromID(int.Parse(parts[2]))));
             }
         }
 
