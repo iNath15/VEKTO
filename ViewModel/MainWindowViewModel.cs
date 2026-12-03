@@ -27,9 +27,8 @@ namespace VEKTO.ViewModel
             BicycleCases = new ObservableCollection<BicycleCase>(bicycleCaseRepo.GetAll());
         }
 
-        public CreateCustomerViewModel NewCustomerVM() 
-        {
-            return new CreateCustomerViewModel(customerRepo);
+        public CreateCustomerViewModel NewCustomerVM() {
+            return new CreateCustomerViewModel(customerRepo, bicycleRepo, employeeRepo, bicycleCaseRepo);
         }
 
         public CreateBicycleCaseViewModel NewBicycleCaseVM()
