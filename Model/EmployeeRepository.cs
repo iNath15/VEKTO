@@ -16,5 +16,14 @@
                 Employees.Add(new Employee(line)); 
             }
         }
+
+        public Employee GetFromName(string name) {
+            foreach (Employee employee in Employees) {
+                if (employee.Name == name) {
+                    return employee;
+                }
+            }
+            return null;
+        }
     }
 }

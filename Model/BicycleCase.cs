@@ -10,40 +10,31 @@
 
     public class BicycleCase
     {
+
         public int CaseNumber { get; private set; }
+        public Bicycle Bicycle { get; private set; }
+        public Customer Customer { get; private set; }
         public string RepairDescription { get; private set; }
         public Status CaseStatus { get; private set; }
         public Employee Responsible { get; private set; }
-        public DateTime DateComplete { get; private set; }
         public DateTime DateCreated { get; private set; }
+        public DateTime DateComplete { get; private set; }
 
-        public BicycleCase(int caseNumber, string repDesc, Status caseStatus, DateTime dateComplete, DateTime dateCreated)
+        public BicycleCase(int caseNumber, Bicycle bicycle,
+                            string repairDesc, Status caseStatus,
+                            DateTime dateCreated, DateTime dateComplete)
         {
             CaseNumber = caseNumber;
-            RepairDescription = repDesc;
+            Bicycle = bicycle;
+            RepairDescription = repairDesc;
             CaseStatus = caseStatus;
             DateCreated = dateCreated;
             DateComplete = dateComplete;
         }
 
-        public BicycleCase(int caseNumber, string repDesc, Status caseStatus, DateTime dateComplete) {
-            CaseNumber = caseNumber;
-            RepairDescription = repDesc;
-            CaseStatus = caseStatus;
-            DateCreated = DateTime.Now;
-            DateComplete = dateComplete;
+        public void Update(string repDesc, Status CaseStatus, DateTime? dateComplete) {
+
         }
 
-        public void Update(string repDesc, Status caseStatus, DateTime dateComplete)
-        {
-            RepairDescription = repDesc;
-            CaseStatus = caseStatus;
-            DateComplete = dateComplete;
-        }
-
-        public void SetEmployee(Employee employee)
-        {
-            Responsible = employee;
-        }
     }
 }

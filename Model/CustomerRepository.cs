@@ -9,35 +9,20 @@
             Load();
         }
 
-        // Garanteret fejl --> hvis gammel kunde slettes & ny kunde tilknyttes gammel kundes ID
-        // En bicyclecase med gammelt ID --> tilknyttes den nye kunde (fejl)
         public Customer AddCustomer(string name, string phoneNumber)
         {
-            int newID = 0;
-
-            while (true)
-            {
-                bool taken = false;
-
-                foreach (Customer customer in Customers)
-                {
-                    if (customer.CustomerID == newID)
-                    {
-                        taken = true;
-                        break;
-                    }
+            int newID = 1;
+            foreach (Customer existing in Customers) {
+                if (existing.CustomerID >= newID) {
+                    newID = existing.CustomerID + 1;
                 }
 
-                if (!taken)
-                {
-                    Customer c = new Customer(name, phoneNumber, newID);
-                    Customers.Add(c);
-                    Save();
-                    return c;
-                }
-
-                newID++;
             }
+
+            Customer customer = new Customer(name, phoneNumber, newID);
+            Customers.Add(customer);
+            Save();
+            return customer;
 
         }
 
