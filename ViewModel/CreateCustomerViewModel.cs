@@ -11,7 +11,7 @@ namespace VEKTO.ViewModel
         public string Name { get; set; } = "";
         public string PhoneNumber { get; set; } = "";
 
-        public CreateCustomerViewModel(CustomerRepository customerRepo) 
+        public CreateCustomerViewModel(CustomerRepository customerRepo, BicycleRepository bicycleRepo, EmployeeRepository employeeRepo, BicycleCaseRepository bicycleCaseRepo) 
         {
             this.customerRepo = customerRepo;
         }

@@ -17,11 +17,14 @@ namespace VEKTO
 
         private void btnCreateBicycleCase_Click(object sender, RoutedEventArgs e)
         {
-            Create_BicycleCase winCreate = new Create_BicycleCase();
+            CreateBicycleCaseViewModel createVM = vm.NewBicycleCaseVM();
+
+            Create_BicycleCase winCreate = new Create_BicycleCase(createVM);
+            winCreate.Owner = this;
 
             if (winCreate.ShowDialog() == true)
             {
-                
+                vm.BicycleCases.Add(createVM.CreatedCase);
             }
         }
 

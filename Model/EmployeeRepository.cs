@@ -25,5 +25,9 @@
             }
             return null;
         }
+
+        public List<Employee> GetAll() {
+            return Employees;
+        }
     }
 }

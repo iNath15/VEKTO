@@ -9,14 +9,18 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <None Remove="Data\BicycleCases.csv" />
     <None Remove="Data\Bicycles.csv" />
     <None Remove="Data\Customers.csv" />
     <None Remove="IMG\VEKTOlogo.png" />
   </ItemGroup>
 
   <ItemGroup>
+    <Content Include="Data\BicycleCases.csv">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="Data\Bicycles.csv">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="Data\Customers.csv">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

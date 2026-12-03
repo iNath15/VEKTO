@@ -5,9 +5,9 @@
                  Title="Opret cykelsag"
                  ExtendsContentIntoTitleBar="True"
                  ResizeMode="CanResize"
-                 Height="650"
+                 Height="600"
                  Width="600"
-                 MinHeight="650"
+                 MinHeight="600"
                  MinWidth="600"
                  WindowStartupLocation="CenterOwner">
 
@@ -30,19 +30,19 @@
                 <!-- Logo -->
                 <RowDefinition Height="Auto"/>
 
-                <!-- Navn -->
+                <!-- Kunde -->
                 <RowDefinition Height="Auto"/>
 
-                <!-- Telefon -->
+                <!-- Cykelmærke -->
                 <RowDefinition Height="Auto"/>
 
-                <!-- Service og medarbejder -->
+                <!-- Medarbejder og status -->
                 <RowDefinition Height="Auto"/>
 
                 <!-- Beskrivelse -->
                 <RowDefinition Height="*"/>
 
-                <!-- Datoer og status -->
+                <!-- Oprettelsesdato -->
                 <RowDefinition Height="Auto"/>
 
                 <!-- Knapper -->
@@ -67,64 +67,94 @@
                    Stretch="Uniform"
                    Margin="0,0,0,20"/>
 
-            <!-- Navn -->
+            <!-- Kunde: vælges fra listen i ViewModel (Customers) -->
             <Label Grid.Row="1"
-                   Content="Navn:"
+                   Content="Kunde:"
                    Margin="0,0,10,15"
                    VerticalAlignment="Center"/>
 
-            <TextBox x:Name="tbName"
-                     Grid.Row="1"
-                     Grid.Column="1"
-                     MinHeight="40"
-                     Margin="0,0,0,15"
-                     VerticalContentAlignment="Center"/>
+            <ComboBox x:Name="cbCustomer"
+                      Grid.Row="1"
+                      Grid.Column="1"
+                      ItemsSource="{Binding Customers}"
+                      SelectedItem="{Binding SelectedCustomer}"
+                      MinHeight="40"
+                      Margin="0,0,0,15"
+                      HorizontalAlignment="Stretch"
+                      VerticalContentAlignment="Center">
 
-            <!-- Telefon -->
+                <!-- Hvordan en kunde vises i dropdown: "Navn  tlf" -->
+                <ComboBox.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="{Binding Name}"/>
+                            <TextBlock Text="{Binding PhoneNumber}"
+                                       Margin="10,0,0,0"
+                                       Opacity="0.6"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ComboBox.ItemTemplate>
+            </ComboBox>
+
+            <!-- Cykelmærke -->
             <Label Grid.Row="2"
-                   Content="Tlf.:"
+                   Content="Mærke:"
                    Margin="0,0,10,15"
                    VerticalAlignment="Center"/>
 
-            <TextBox x:Name="tbPhone"
+            <TextBox x:Name="tbBikeBrand"
                      Grid.Row="2"
                      Grid.Column="1"
+                     Text="{Binding BikeBrand, UpdateSourceTrigger=PropertyChanged}"
                      MinHeight="40"
                      Margin="0,0,0,15"
                      VerticalContentAlignment="Center"/>
 
-            <!-- Service og medarbejder -->
+            <!-- Medarbejder og status -->
             <Grid Grid.Row="3"
                   Grid.Column="1"
                   Margin="0,0,0,15">
 
                 <Grid.ColumnDefinitions>
-                    <!-- Service -->
+                    <!-- Medarbejder -->
                     <ColumnDefinition Width="*"/>
 
-                    <!-- Medarbejder -->
+                    <!-- Status -->
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <!-- Service -->
+                <!-- Medarbejder (valgfri) -->
                 <StackPanel Margin="0,0,5,0">
-                    <TextBlock Text="Servicetype"
-                               Margin="0,0,0,5"/>
-
-                    <ComboBox x:Name="cbServiceType"
-                              MinHeight="40"
-                              VerticalContentAlignment="Center"/>
-                </StackPanel>
-
-                <!-- Medarbejder -->
-                <StackPanel Grid.Column="1"
-                            Margin="5,0,0,0">
                     <TextBlock Text="Medarbejder"
                                Margin="0,0,0,5"/>
 
                     <ComboBox x:Name="cbEmployee"
+                              ItemsSource="{Binding Employees}"
+                              SelectedItem="{Binding SelectedEmployee}"
+                              DisplayMemberPath="Name"
                               MinHeight="40"
                               VerticalContentAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Status -->
+                <StackPanel Grid.Column="1"
+                            Margin="5,0,0,0">
+                    <TextBlock Text="Status"
+                               Margin="0,0,0,5"/>
+
+                    <ComboBox x:Name="cbStatus"
+                              ItemsSource="{Binding StatusOptions}"
+                              SelectedItem="{Binding SelectedStatus}"
+                              MinHeight="40"
+                              VerticalContentAlignment="Center">
+
+                        <!-- Enum-værdien vises som dansk tekst via converteren fra App.xaml -->
+                        <ComboBox.ItemTemplate>
+                            <DataTemplate>
+                                <TextBlock Text="{Binding Converter={StaticResource StatusText}}"/>
+                            </DataTemplate>
+                        </ComboBox.ItemTemplate>
+                    </ComboBox>
                 </StackPanel>
             </Grid>
 
@@ -137,6 +167,7 @@
             <TextBox x:Name="tbRepairDescription"
                      Grid.Row="4"
                      Grid.Column="1"
+                     Text="{Binding RepairDescription, UpdateSourceTrigger=PropertyChanged}"
                      MinHeight="80"
                      Margin="0,0,0,15"
                      Padding="10"
@@ -145,54 +176,19 @@
                      VerticalContentAlignment="Top"
                      VerticalScrollBarVisibility="Auto"/>
 
-            <!-- Datoer og status -->
-            <Grid Grid.Row="5"
-                  Grid.Column="1"
-                  Margin="0,0,0,20">
+            <!-- Oprettelsesdato: sættes af systemet, kan ikke redigeres -->
+            <StackPanel Grid.Row="5"
+                        Grid.Column="1"
+                        Margin="0,0,0,20">
+                <TextBlock Text="Oprettet"
+                           Margin="0,0,0,5"/>
 
-                <Grid.ColumnDefinitions>
-                    <!-- Oprettelsesdato -->
-                    <ColumnDefinition Width="*"/>
-
-                    <!-- Afslutningsdato -->
-                    <ColumnDefinition Width="*"/>
-
-                    <!-- Status -->
-                    <ColumnDefinition Width="*"/>
-                </Grid.ColumnDefinitions>
-
-                <!-- Oprettelsesdato -->
-                <StackPanel Margin="0,0,5,0">
-                    <TextBlock Text="Oprettet"
-                               Margin="0,0,0,5"/>
-
-                    <TextBox x:Name="tbDateCreated"
-                             MinHeight="40"
-                             VerticalContentAlignment="Center"/>
-                </StackPanel>
-
-                <!-- Afslutningsdato -->
-                <StackPanel Grid.Column="1"
-                            Margin="5,0,5,0">
-                    <TextBlock Text="Afsluttet"
-                               Margin="0,0,0,5"/>
-
-                    <TextBox x:Name="tbDateFinished"
-                             MinHeight="40"
-                             VerticalContentAlignment="Center"/>
-                </StackPanel>
-
-                <!-- Status -->
-                <StackPanel Grid.Column="2"
-                            Margin="5,0,0,0">
-                    <TextBlock Text="Status"
-                               Margin="0,0,0,5"/>
-
-                    <ComboBox x:Name="cbStatus"
-                              MinHeight="40"
-                              VerticalContentAlignment="Center"/>
-                </StackPanel>
-            </Grid>
+                <TextBox x:Name="tbDateCreated"
+                         Text="{Binding DateCreated, Mode=OneWay, StringFormat=d}"
+                         IsReadOnly="True"
+                         MinHeight="40"
+                         VerticalContentAlignment="Center"/>
+            </StackPanel>
 
             <!-- Knapper -->
             <StackPanel Grid.Row="6"
@@ -207,7 +203,8 @@
                            MinWidth="100"
                            MinHeight="40"
                            Padding="16,8"
-                           Margin="0,0,10,0"/>
+                           Margin="0,0,10,0"
+                           Click="btnCancel_Click"/>
 
                 <!-- Opret -->
                 <ui:Button x:Name="btnCreate"
@@ -215,7 +212,8 @@
                            Appearance="Primary"
                            MinWidth="100"
                            MinHeight="40"
-                           Padding="16,8"/>
+                           Padding="16,8"
+                           Click="btnCreate_Click"/>
 
             </StackPanel>
         </Grid>

@@ -64,7 +64,7 @@ namespace VEKTO.Model
                 lineNumber++;
                 string[] parts = line.Split(';');
                 if (parts.Length != 3) {
-                    throw new InvalidDataException($"Bicycles.csv, linje {lineNumber}: forventede 3 felter, fandt {parts.Length}.")
+                    throw new InvalidDataException($"Bicycles.csv, linje {lineNumber}: forventede 3 felter, fandt {parts.Length}.");
                 }
                 string brand = parts[0];
                 int bikeID = int.Parse(parts[1]);

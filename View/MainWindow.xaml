@@ -121,6 +121,7 @@
             <!-- CykelSagsliste -->
             <ListBox x:Name="lbBicycleCaseList"
                      Grid.Row="1"
+                     ItemsSource="{Binding BicycleCases}"
                      HorizontalContentAlignment="Stretch"
                      BorderThickness="0"
                      ScrollViewer.HorizontalScrollBarVisibility="Disabled"
@@ -133,6 +134,47 @@
                         <UniformGrid Columns="2"/>
                     </ItemsPanelTemplate>
                 </ListBox.ItemsPanel>
+
+                <!-- Sådan ser ét kort ud. ListBox laver én kopi pr. sag i BicycleCases -->
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border x:Name="card"
+                                BorderThickness="2"
+                                CornerRadius="6"
+                                Padding="12"
+                                Margin="4">
+                            <StackPanel>
+                                <Grid>
+                                    <TextBlock Text="{Binding CaseNumber}"
+                                               FontWeight="Bold"/>
+                                    <TextBlock Text="{Binding CaseStatus, Converter={StaticResource StatusText}}"
+                                               HorizontalAlignment="Right"/>
+                                </Grid>
+                                <TextBlock Text="{Binding Customer.Name}"
+                                           Margin="0,4,0,0"/>
+                                <TextBlock Text="{Binding RepairDescription}"
+                                           TextTrimming="CharacterEllipsis"
+                                           Margin="0,4,0,0"/>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Farvekodning efter status (som i wireframen) -->
+                        <DataTemplate.Triggers>
+                            <DataTrigger Binding="{Binding CaseStatus}" Value="Awaiting">
+                                <Setter TargetName="card" Property="BorderBrush" Value="IndianRed"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CaseStatus}" Value="InProgress">
+                                <Setter TargetName="card" Property="BorderBrush" Value="Goldenrod"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CaseStatus}" Value="Completed">
+                                <Setter TargetName="card" Property="BorderBrush" Value="SeaGreen"/>
+                            </DataTrigger>
+                            <DataTrigger Binding="{Binding CaseStatus}" Value="Closed">
+                                <Setter TargetName="card" Property="BorderBrush" Value="Gray"/>
+                            </DataTrigger>
+                        </DataTemplate.Triggers>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
 
             </ListBox>
         </Grid>
