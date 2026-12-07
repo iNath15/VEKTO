@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../VEKTOUnitTest/VEKTOUnitTest.csproj" Id="7f3fc486-0f40-4c10-a344-0edef568265f" />
+  <Project Path="VEKTO.csproj" />
+</Solution>
