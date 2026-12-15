@@ -67,26 +67,38 @@ namespace VEKTO.Model
             Save();
         }
 
-        public void Load() {
-            foreach (string line in FileHandler.Read(FilePath)) {
+        // Indlæser gemte cykelsager fra CSV-fil og genskaber dem som objekter
+        public void Load() 
+        {
+            // Gennemgår filen linjevis og opdeler data i individuelle værdier
+            foreach (string line in FileHandler.Read(FilePath)) 
+            {
                 string[] parts = line.Split(';');
 
+                // Indlæser sagsnummer og genskaber relationen til Bicycle
                 int caseNumber = int.Parse(parts[0]);
                 Bicycle bicycle = bicycleRepo.GetFromID(int.Parse(parts[1]));
+                // Genskaber relationen til Employee hvis en medarbejder er knyttet
                 Employee employee = null;
-                if (parts[2] != "") {
+                if (parts[2] != "") 
+                {
                     employee = employeeRepo.GetFromName(parts[2]);
                 }
+                // Konverterer gemte værdier til de relevante datatyper
                 Status status = Enum.Parse<Status>(parts[3]);
                 DateTime dateCreated = DateTime.ParseExact(parts[4], DateFormat, CultureInfo.InvariantCulture);
                 DateTime? dateComplete = null;
-                if (parts[5] != "") {
+                // Håndterer den valgfrie afslutningsdato for cykelsagen
+                if (parts[5] != "") 
+                {
                     dateComplete = DateTime.ParseExact(parts[5], DateFormat, CultureInfo.InvariantCulture);
                 }
                 string repairDesc = parts[6];
 
+                // Genskaber BicycleCase objektet og tilknytter eventuel medarbejder
                 BicycleCase bicycleCase = new BicycleCase(caseNumber, bicycle, repairDesc, status, dateCreated, dateComplete);
                 bicycleCase.SetEmployee(employee);
+                // Tilføjer objektet til repositoriets samling
                 BicycleCases.Add(bicycleCase);
             }
         }
