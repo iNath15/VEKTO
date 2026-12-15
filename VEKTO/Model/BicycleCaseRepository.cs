@@ -117,6 +117,7 @@ namespace VEKTO.Model
                     complete = c.DateComplete.Value.ToString(DateFormat, CultureInfo.InvariantCulture);
                 }
 
+                // Formatering 
                 lines.Add($"" +
                     $"{c.CaseNumber};" +
                     $"{c.Bicycle.BikeID};" +
