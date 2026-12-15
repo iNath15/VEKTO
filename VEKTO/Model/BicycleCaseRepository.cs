@@ -117,7 +117,14 @@ namespace VEKTO.Model
                     complete = c.DateComplete.Value.ToString(DateFormat, CultureInfo.InvariantCulture);
                 }
 
-                lines.Add($"{c.CaseNumber};{c.Bicycle.BikeID};{employee};{c.CaseStatus};{created};{complete};{c.RepairDescription}");
+                lines.Add($"" +
+                    $"{c.CaseNumber};" +
+                    $"{c.Bicycle.BikeID};" +
+                    $"{employee};" +
+                    $"{c.CaseStatus};" +
+                    $"{created};" +
+                    $"{complete};" +
+                    $"{c.RepairDescription}");
             }
             FileHandler.Write(FilePath, lines);
         }
