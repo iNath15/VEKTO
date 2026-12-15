@@ -63,14 +63,14 @@ namespace VEKTOUnitTest {
         }
 
         [TestMethod]
-        public void BicycleCase_AfterRestart_KeepsCustomer() {
+        public void BicycleCase_AfterRestart_KeepsCustomer() 
+        {
             // Arrange
             App app = new App();
 
             Customer customer = app.Customers.AddCustomer("Anna Nielsen", "11223344");
             Bicycle bicycle = app.Bicycles.AddBicycle("Trek", customer);
-            BicycleCase bicycleCase = app.Cases.AddBicycleCase(
-                bicycle, "Skift kæde", Status.Awaiting);
+            BicycleCase bicycleCase = app.Cases.AddBicycleCase(bicycle, "Skift kæde", Status.Awaiting);
 
             // Act
             App restarted = new App();
@@ -79,9 +79,7 @@ namespace VEKTOUnitTest {
             // Assert
             Assert.IsNotNull(loaded);
             Assert.AreEqual("Anna Nielsen", loaded.Customer.Name);
-            Assert.AreEqual(
-                loaded.Bicycle.Owner.CustomerID,
-                loaded.Customer.CustomerID);
+            Assert.AreEqual(loaded.Bicycle.Owner.CustomerID, loaded.Customer.CustomerID);
         }
 
         [TestMethod]
